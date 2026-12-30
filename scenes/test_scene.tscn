@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://bcomplete01"]
+[gd_scene load_steps=19 format=3 uid="uid://bcomplete01"]
 
 [ext_resource type="Script" path="res://scripts/player_controller.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/boss_advanced.gd" id="2"]
@@ -8,6 +8,8 @@
 [ext_resource type="Script" path="res://scripts/hitbox.gd" id="6"]
 [ext_resource type="Script" path="res://scripts/hurtbox.gd" id="7"]
 [ext_resource type="Script" path="res://scripts/combat_ui.gd" id="8"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/player.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/boss.png" id="10"]
 
 [sub_resource type="RectangleShape2D" id="player_hit_shape"]
 size = Vector2(28, 24)
@@ -43,6 +45,60 @@ corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
+[sub_resource type="SpriteFrames" id="player_frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9")
+}],
+"loop": false,
+"name": &"walk",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 12.0
+}]
+
+[sub_resource type="SpriteFrames" id="boss_frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 12.0
+}]
+
 [node name="TestScene" type="Node2D"]
 
 [node name="TileMap" type="TileMap" parent="."]
@@ -60,6 +116,10 @@ offset_right = 14.0
 offset_bottom = 16.0
 mouse_filter = 2
 color = Color(0.95, 0.75, 0.45, 1)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
+sprite_frames = SubResource("player_frames")
+autoplay = "idle"
 
 [node name="Hitbox" type="Area2D" parent="Player"]
 script = ExtResource("6")
@@ -85,6 +145,10 @@ offset_right = 24.0
 offset_bottom = 24.0
 mouse_filter = 2
 color = Color(0.8, 0.22, 0.16, 1)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Boss"]
+sprite_frames = SubResource("boss_frames")
+autoplay = "idle"
 
 [node name="Hurtbox" type="Area2D" parent="Boss"]
 script = ExtResource("7")
