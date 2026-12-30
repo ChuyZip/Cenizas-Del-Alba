@@ -6,6 +6,9 @@ config/name="Cenizas Del Alba"
 run/main_scene="res://scenes/test_scene.tscn"
 config/features=PackedStringArray("4.3", "Forward Plus")
 
+[autoload]
+CombatFeel="*res://scripts/combat_feel.gd"
+
 [display]
 window/size/viewport_width=1280
 window/size/viewport_height=720
