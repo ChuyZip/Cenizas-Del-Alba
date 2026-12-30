@@ -1,0 +1,28 @@
+[gd_resource type="TileSet" format=3 uid="uid://btileset01"]
+
+[ext_resource type="Texture2D" path="res://assets/tiles/tile_000.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/tiles/tile_001.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/tiles/tile_002.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/tiles/tile_008.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/tiles/tile_009.png" id="5"]
+
+[sub_resource type="TileSetAtlasSource" id="source1"]
+texture = ExtResource("1")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="source2"]
+texture = ExtResource("2")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="source3"]
+texture = ExtResource("3")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[resource]
+sources/0 = SubResource("source1")
+sources/1 = SubResource("source2")
+sources/2 = SubResource("source3")
+tile_size = Vector2i(64, 64)
