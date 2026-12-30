@@ -2,6 +2,7 @@
 extends CharacterBody2D
 
 signal died
+signal hp_changed(current: float, maximum: float)
 
 @export var max_hp: float = 150.0
 @export var speed: float = 70.0
@@ -14,8 +15,10 @@ var attack_timer: float = 0.0
 @onready var visual = $Visual
 
 func _ready() -> void:
+	add_to_group("boss")
 	hp = max_hp
 	player = get_tree().get_first_node_in_group("player")
+	hp_changed.emit(hp, max_hp)
 
 func _physics_process(delta: float) -> void:
 	if not player or hp <= 0:
@@ -57,6 +60,7 @@ func _perform_attack() -> void:
 
 func receive_hit(amount: float, from_pos: Vector2, knockback: float) -> void:
 	hp = max(0, hp - amount)
+	hp_changed.emit(hp, max_hp)
 	print("Boss HP: ", int(hp))
 	var dir = (global_position - from_pos).normalized()
 	velocity = dir * knockback * 0.6
