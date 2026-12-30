@@ -1,0 +1,329 @@
+{
+  "source": "PixelLab create_topdown_tileset standard",
+  "tileset_id": "61c99189-96ff-4f69-8a50-f27a9d773873",
+  "tile_size_native": 32,
+  "tile_size_game": 64,
+  "upper": "grass",
+  "lower": "dirt",
+  "note": "64px files are nearest-neighbor 2x of the 32px tiles, so they fill the current 64px Godot cells.",
+  "tiles": [
+    {
+      "file_32": "tiles/32/wang_13_GGDG.png",
+      "file_64": "tiles/64/wang_13_GGDG.png",
+      "wang": "wang_13",
+      "corners": {
+        "NE": "upper",
+        "NW": "upper",
+        "SE": "upper",
+        "SW": "lower"
+      },
+      "terrain": {
+        "upper": "grass",
+        "lower": "dirt"
+      }
+    },
+    {
+      "file_32": "tiles/32/wang_10_GDGD.png",
+      "file_64": "tiles/64/wang_10_GDGD.png",
+      "wang": "wang_10",
+      "corners": {
+        "NE": "lower",
+        "NW": "upper",
+        "SE": "lower",
+        "SW": "upper"
+      },
+      "terrain": {
+        "upper": "grass",
+        "lower": "dirt"
+      }
+    },
+    {
+      "file_32": "tiles/32/wang_4_DGDD.png",
+      "file_64": "tiles/64/wang_4_DGDD.png",
+      "wang": "wang_4",
+      "corners": {
+        "NE": "upper",
+        "NW": "lower",
+        "SE": "lower",
+        "SW": "lower"
+      },
+      "terrain": {
+        "upper": "grass",
+        "lower": "dirt"
+      }
+    },
+    {
+      "file_32": "tiles/32/wang_12_GGDD.png",
+      "file_64": "tiles/64/wang_12_GGDD.png",
+      "wang": "wang_12",
+      "corners": {
+        "NE": "upper",
+        "NW": "upper",
+        "SE": "lower",
+        "SW": "lower"
+      },
+      "terrain": {
+        "upper": "grass",
+        "lower": "dirt"
+      }
+    },
+    {
+      "file_32": "tiles/32/wang_6_DGGD.png",
+      "file_64": "tiles/64/wang_6_DGGD.png",
+      "wang": "wang_6",
+      "corners": {
+        "NE": "upper",
+        "NW": "lower",
+        "SE": "lower",
+        "SW": "upper"
+      },
+      "terrain": {
+        "upper": "grass",
+        "lower": "dirt"
+      }
+    },
+    {
+      "file_32": "tiles/32/wang_8_GDDD.png",
+      "file_64": "tiles/64/wang_8_GDDD.png",
+      "wang": "wang_8",
+      "corners": {
+        "NE": "lower",
+        "NW": "upper",
+        "SE": "lower",
+        "SW": "lower"
+      },
+      "terrain": {
+        "upper": "grass",
+        "lower": "dirt"
+      }
+    },
+    {
+      "file_32": "tiles/32/wang_0_DDDD.png",
+      "file_64": "tiles/64/wang_0_DDDD.png",
+      "wang": "wang_0",
+      "corners": {
+        "NE": "lower",
+        "NW": "lower",
+        "SE": "lower",
+        "SW": "lower"
+      },
+      "terrain": {
+        "upper": "grass",
+        "lower": "dirt"
+      }
+    },
+    {
+      "file_32": "tiles/32/wang_1_DDDG.png",
+      "file_64": "tiles/64/wang_1_DDDG.png",
+      "wang": "wang_1",
+      "corners": {
+        "NE": "lower",
+        "NW": "lower",
+        "SE": "upper",
+        "SW": "lower"
+      },
+      "terrain": {
+        "upper": "grass",
+        "lower": "dirt"
+      }
+    },
+    {
+      "file_32": "tiles/32/wang_11_GDGG.png",
+      "file_64": "tiles/64/wang_11_GDGG.png",
+      "wang": "wang_11",
+      "corners": {
+        "NE": "lower",
+        "NW": "upper",
+        "SE": "upper",
+        "SW": "upper"
+      },
+      "terrain": {
+        "upper": "grass",
+        "lower": "dirt"
+      }
+    },
+    {
+      "file_32": "tiles/32/wang_3_DDGG.png",
+      "file_64": "tiles/64/wang_3_DDGG.png",
+      "wang": "wang_3",
+      "corners": {
+        "NE": "lower",
+        "NW": "lower",
+        "SE": "upper",
+        "SW": "upper"
+      },
+      "terrain": {
+        "upper": "grass",
+        "lower": "dirt"
+      }
+    },
+    {
+      "file_32": "tiles/32/wang_2_DDGD.png",
+      "file_64": "tiles/64/wang_2_DDGD.png",
+      "wang": "wang_2",
+      "corners": {
+        "NE": "lower",
+        "NW": "lower",
+        "SE": "lower",
+        "SW": "upper"
+      },
+      "terrain": {
+        "upper": "grass",
+        "lower": "dirt"
+      }
+    },
+    {
+      "file_32": "tiles/32/wang_5_DGDG.png",
+      "file_64": "tiles/64/wang_5_DGDG.png",
+      "wang": "wang_5",
+      "corners": {
+        "NE": "upper",
+        "NW": "lower",
+        "SE": "upper",
+        "SW": "lower"
+      },
+      "terrain": {
+        "upper": "grass",
+        "lower": "dirt"
+      }
+    },
+    {
+      "file_32": "tiles/32/wang_15_GGGG.png",
+      "file_64": "tiles/64/wang_15_GGGG.png",
+      "wang": "wang_15",
+      "corners": {
+        "NE": "upper",
+        "NW": "upper",
+        "SE": "upper",
+        "SW": "upper"
+      },
+      "terrain": {
+        "upper": "grass",
+        "lower": "dirt"
+      }
+    },
+    {
+      "file_32": "tiles/32/wang_14_GGGD.png",
+      "file_64": "tiles/64/wang_14_GGGD.png",
+      "wang": "wang_14",
+      "corners": {
+        "NE": "upper",
+        "NW": "upper",
+        "SE": "lower",
+        "SW": "upper"
+      },
+      "terrain": {
+        "upper": "grass",
+        "lower": "dirt"
+      }
+    },
+    {
+      "file_32": "tiles/32/wang_9_GDDG.png",
+      "file_64": "tiles/64/wang_9_GDDG.png",
+      "wang": "wang_9",
+      "corners": {
+        "NE": "lower",
+        "NW": "upper",
+        "SE": "upper",
+        "SW": "lower"
+      },
+      "terrain": {
+        "upper": "grass",
+        "lower": "dirt"
+      }
+    },
+    {
+      "file_32": "tiles/32/wang_7_DGGG.png",
+      "file_64": "tiles/64/wang_7_DGGG.png",
+      "wang": "wang_7",
+      "corners": {
+        "NE": "upper",
+        "NW": "lower",
+        "SE": "upper",
+        "SW": "upper"
+      },
+      "terrain": {
+        "upper": "grass",
+        "lower": "dirt"
+      }
+    }
+  ],
+  "aliases": {
+    "grass": "wang_15_GGGG",
+    "dirt": "wang_0_DDDD"
+  },
+  "props": [
+    {
+      "file": "props/rock_moss.png",
+      "size": [
+        72,
+        62
+      ],
+      "pixels": 2764
+    },
+    {
+      "file": "props/oak.png",
+      "size": [
+        80,
+        78
+      ],
+      "pixels": 3596
+    },
+    {
+      "file": "props/bush.png",
+      "size": [
+        67,
+        60
+      ],
+      "pixels": 2988
+    },
+    {
+      "file": "props/broken_column.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixels": 2101
+    },
+    {
+      "file": "props/column.png",
+      "size": [
+        42,
+        68
+      ],
+      "pixels": 1669
+    },
+    {
+      "file": "props/stone_arch.png",
+      "size": [
+        67,
+        69
+      ],
+      "pixels": 2622
+    },
+    {
+      "file": "props/wildflowers.png",
+      "size": [
+        59,
+        61
+      ],
+      "pixels": 2059
+    },
+    {
+      "file": "props/tall_grass.png",
+      "size": [
+        67,
+        68
+      ],
+      "pixels": 2657
+    },
+    {
+      "file": "props/pine.png",
+      "size": [
+        51,
+        72
+      ],
+      "pixels": 2021
+    }
+  ]
+}
