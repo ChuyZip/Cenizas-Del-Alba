@@ -14,10 +14,10 @@ signal died
 var hp: float = 100.0
 var can_attack: bool = true
 var is_dodging: bool = false
-var facing: Vector2 = Vector2.RIGHT
+var facing: Vector2 = Vector2.DOWN
 var invincible: bool = false
 
-@onready var sprite: AnimatedSprite2D = get_node_or_null("AnimatedSprite2D")
+@onready var paperdoll: Node2D = get_node_or_null("Paperdoll")
 @onready var hitbox: Area2D = get_node_or_null("Hitbox")
 @onready var ash: Node = get_node_or_null("AshBar")
 
@@ -30,10 +30,9 @@ func _ready() -> void:
 			hitbox.hit.connect(_on_hitbox_hit)
 		if "damage" in hitbox:
 			hitbox.damage = attack_damage
-	# Animaciones por defecto (placeholder)
-	if sprite and sprite.sprite_frames:
-		if sprite.sprite_frames.has_animation("idle"):
-			sprite.play("idle")
+	_apply_paperdoll_pose("idle")
+	if paperdoll and paperdoll.has_method("set_facing"):
+		paperdoll.set_facing(facing)
 	hp_changed.emit(hp, max_hp)
 
 func _physics_process(_delta: float) -> void:
@@ -47,17 +46,15 @@ func _physics_process(_delta: float) -> void:
 	velocity = dir * speed
 	if dir != Vector2.ZERO:
 		facing = dir.normalized()
-		if sprite:
-			sprite.flip_h = facing.x < 0
+		if paperdoll and paperdoll.has_method("set_facing"):
+			paperdoll.set_facing(facing)
 		if hitbox:
 			hitbox.position = facing * 26
-		if sprite and sprite.sprite_frames and sprite.sprite_frames.has_animation("walk"):
-			if sprite.animation != "walk":
-				sprite.play("walk")
+		if can_attack:
+			_apply_paperdoll_pose("walk")
 	else:
-		if sprite and sprite.sprite_frames and sprite.sprite_frames.has_animation("idle"):
-			if sprite.animation != "idle":
-				sprite.play("idle")
+		if can_attack:
+			_apply_paperdoll_pose("idle")
 	move_and_slide()
 
 func _read_move_dir() -> Vector2:
@@ -76,14 +73,13 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _attack() -> void:
 	can_attack = false
-	if sprite and sprite.sprite_frames and sprite.sprite_frames.has_animation("attack"):
-		sprite.play("attack")
+	_apply_paperdoll_pose("attack")
 	if hitbox and hitbox.has_method("activate"):
 		hitbox.activate()
 	await get_tree().create_timer(0.35).timeout
 	can_attack = true
-	if sprite and sprite.sprite_frames and sprite.sprite_frames.has_animation("idle"):
-		sprite.play("idle")
+	var moving := velocity.length_squared() > 1.0
+	_apply_paperdoll_pose("walk" if moving else "idle")
 
 func _on_hitbox_hit(_target: Node) -> void:
 	hit_landed.emit()
@@ -100,6 +96,8 @@ func _dodge() -> void:
 		ash_changed.emit(ash.current, ash.max_ash)
 	var dir = facing if facing != Vector2.ZERO else Vector2.RIGHT
 	velocity = dir * speed * 2.8
+	if paperdoll and paperdoll.has_method("set_facing"):
+		paperdoll.set_facing(dir)
 	modulate.a = 0.5
 	await get_tree().create_timer(0.18).timeout
 	velocity = Vector2.ZERO
@@ -121,3 +119,7 @@ func receive_hit(amount: float, from_pos: Vector2, knockback: float) -> void:
 	if hp <= 0:
 		died.emit()
 		print("Jugador derrotado")
+
+func _apply_paperdoll_pose(pose: String) -> void:
+	if paperdoll and paperdoll.has_method("set_pose"):
+		paperdoll.set_pose(pose)

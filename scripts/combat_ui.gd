@@ -7,6 +7,8 @@ extends CanvasLayer
 @onready var ash_bar: ProgressBar = get_node_or_null("AshBar")
 @onready var ash_label: Label = get_node_or_null("AshLabel")
 
+var _boss_name: String = "Boss"
+
 func _ready() -> void:
 	# Ambas vidas visibles desde el inicio de la partida.
 	boss_bar.visible = true
@@ -23,6 +25,7 @@ func update_player(current: float) -> void:
 	_set_player_label(current, player_bar.max_value)
 
 func setup_boss(boss_name: String, max_hp: float) -> void:
+	_boss_name = boss_name
 	boss_label.text = boss_name
 	boss_bar.max_value = max_hp
 	boss_bar.value = max_hp
@@ -32,7 +35,7 @@ func setup_boss(boss_name: String, max_hp: float) -> void:
 func update_boss(current: float) -> void:
 	boss_bar.value = current
 	if boss_bar.max_value > 0.0:
-		boss_label.text = "Boss  %d / %d" % [int(current), int(boss_bar.max_value)]
+		boss_label.text = "%s  %d / %d" % [_boss_name, int(current), int(boss_bar.max_value)]
 
 func hide_boss() -> void:
 	boss_bar.visible = false
@@ -72,7 +75,8 @@ func _bind_combatants() -> void:
 	if boss:
 		var boss_max := float(boss.get("max_hp")) if "max_hp" in boss else 150.0
 		var boss_hp := float(boss.get("hp")) if "hp" in boss else boss_max
-		setup_boss("Boss", boss_max)
+		var boss_name := str(boss.get("display_name")) if "display_name" in boss else "Boss"
+		setup_boss(boss_name, boss_max)
 		update_boss(boss_hp)
 		if boss.has_signal("hp_changed") and not boss.hp_changed.is_connected(_on_boss_hp_changed):
 			boss.hp_changed.connect(_on_boss_hp_changed)
