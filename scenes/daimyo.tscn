@@ -1,9 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://daimyo01"]
+[gd_scene load_steps=4 format=3 uid="uid://daimyo01"]
 
 [ext_resource type="Script" path="res://scripts/boss_advanced.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/hurtbox.gd" id="2"]
 [ext_resource type="Script" path="res://scripts/directional_sprite.gd" id="3"]
-[ext_resource type="Texture2D" path="res://assets/pixellab/bosses/daimyo/Idle/rotations/south.png" id="4"]
 
 [sub_resource type="RectangleShape2D" id="boss_hurt_shape"]
 size = Vector2(72, 72)
@@ -15,11 +14,10 @@ display_name = "Daimyo Espectral"
 [node name="DirectionalSprite" type="Node2D" parent="."]
 script = ExtResource("3")
 texture_filter = 1
-rotations_dir = "res://assets/pixellab/bosses/daimyo/Idle/rotations"
+asset_root = "res://assets/pixellab/bosses/daimyo/Idle"
 
-[node name="Body" type="Sprite2D" parent="DirectionalSprite"]
+[node name="Body" type="AnimatedSprite2D" parent="DirectionalSprite"]
 texture_filter = 1
-texture = ExtResource("4")
 
 [node name="Hurtbox" type="Area2D" parent="."]
 script = ExtResource("2")
