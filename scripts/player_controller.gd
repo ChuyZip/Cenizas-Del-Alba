@@ -20,6 +20,7 @@ var invincible: bool = false
 @onready var sprite: AnimatedSprite2D = get_node_or_null("AnimatedSprite2D")
 @onready var hitbox: Area2D = get_node_or_null("Hitbox")
 @onready var ash: Node = get_node_or_null("AshBar")
+@onready var fallback_visual: CanvasItem = get_node_or_null("Visual")
 
 func _ready() -> void:
 	add_to_group("player")
@@ -30,10 +31,10 @@ func _ready() -> void:
 			hitbox.hit.connect(_on_hitbox_hit)
 		if "damage" in hitbox:
 			hitbox.damage = attack_damage
-	# Animaciones por defecto (placeholder)
-	if sprite and sprite.sprite_frames:
-		if sprite.sprite_frames.has_animation("idle"):
-			sprite.play("idle")
+	_try_load_character_frames()
+	_sync_fallback_visual()
+	# Animaciones por defecto (placeholder o frames vacíos)
+	_play_anim("idle")
 	hp_changed.emit(hp, max_hp)
 
 func _physics_process(_delta: float) -> void:
@@ -51,13 +52,11 @@ func _physics_process(_delta: float) -> void:
 			sprite.flip_h = facing.x < 0
 		if hitbox:
 			hitbox.position = facing * 26
-		if sprite and sprite.sprite_frames and sprite.sprite_frames.has_animation("walk"):
-			if sprite.animation != "walk":
-				sprite.play("walk")
+		if sprite and sprite.animation != "walk":
+			_play_anim("walk")
 	else:
-		if sprite and sprite.sprite_frames and sprite.sprite_frames.has_animation("idle"):
-			if sprite.animation != "idle":
-				sprite.play("idle")
+		if sprite and sprite.animation != "idle":
+			_play_anim("idle")
 	move_and_slide()
 
 func _read_move_dir() -> Vector2:
@@ -76,14 +75,12 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _attack() -> void:
 	can_attack = false
-	if sprite and sprite.sprite_frames and sprite.sprite_frames.has_animation("attack"):
-		sprite.play("attack")
+	_play_anim("attack")
 	if hitbox and hitbox.has_method("activate"):
 		hitbox.activate()
 	await get_tree().create_timer(0.35).timeout
 	can_attack = true
-	if sprite and sprite.sprite_frames and sprite.sprite_frames.has_animation("idle"):
-		sprite.play("idle")
+	_play_anim("idle")
 
 func _on_hitbox_hit(_target: Node) -> void:
 	hit_landed.emit()
@@ -121,3 +118,37 @@ func receive_hit(amount: float, from_pos: Vector2, knockback: float) -> void:
 	if hp <= 0:
 		died.emit()
 		print("Jugador derrotado")
+
+func _try_load_character_frames() -> void:
+	# Cuando existan recortes reales, el editor puede asignarlos aquí.
+	if sprite == null:
+		return
+	var path := "res://assets/characters/player_frames.tres"
+	if ResourceLoader.exists(path):
+		var frames = load(path)
+		if frames is SpriteFrames:
+			sprite.sprite_frames = frames
+
+func _sprite_has_texture() -> bool:
+	if sprite == null or sprite.sprite_frames == null:
+		return false
+	for anim_name in sprite.sprite_frames.get_animation_names():
+		var count := sprite.sprite_frames.get_frame_count(anim_name)
+		for i in count:
+			if sprite.sprite_frames.get_frame_texture(anim_name, i) != null:
+				return true
+	return false
+
+func _sync_fallback_visual() -> void:
+	if fallback_visual:
+		fallback_visual.visible = not _sprite_has_texture()
+
+func _play_anim(anim_name: String) -> void:
+	if sprite == null or sprite.sprite_frames == null:
+		return
+	if not sprite.sprite_frames.has_animation(anim_name):
+		return
+	if sprite.sprite_frames.get_frame_count(anim_name) <= 0:
+		sprite.animation = anim_name
+		return
+	sprite.play(anim_name)
