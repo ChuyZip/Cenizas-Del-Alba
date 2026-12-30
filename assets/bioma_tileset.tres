@@ -1,28 +1,74 @@
-[gd_resource type="TileSet" format=3 uid="uid://btileset01"]
+[gd_resource type="TileSet" load_steps=19 format=3 uid="uid://btileset01"]
 
-[ext_resource type="Texture2D" path="res://assets/tiles/tile_000.png" id="1"]
-[ext_resource type="Texture2D" path="res://assets/tiles/tile_001.png" id="2"]
-[ext_resource type="Texture2D" path="res://assets/tiles/tile_002.png" id="3"]
-[ext_resource type="Texture2D" path="res://assets/tiles/tile_008.png" id="4"]
-[ext_resource type="Texture2D" path="res://assets/tiles/tile_009.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/tiles/tile_033.png" id="1_grass_a"]
+[ext_resource type="Texture2D" path="res://assets/tiles/tile_034.png" id="2_grass_b"]
+[ext_resource type="Texture2D" path="res://assets/tiles/tile_036.png" id="3_dirt_a"]
+[ext_resource type="Texture2D" path="res://assets/tiles/tile_038.png" id="4_dirt_b"]
+[ext_resource type="Texture2D" path="res://assets/tiles/tile_039.png" id="5_dirt_c"]
+[ext_resource type="Texture2D" path="res://assets/tiles/tile_014.png" id="6_wall_a"]
+[ext_resource type="Texture2D" path="res://assets/tiles/tile_015.png" id="7_wall_b"]
+[ext_resource type="Texture2D" path="res://assets/tiles/tile_022.png" id="8_wall_c"]
+[ext_resource type="Texture2D" path="res://assets/tiles/tile_023.png" id="9_wall_d"]
 
-[sub_resource type="TileSetAtlasSource" id="source1"]
-texture = ExtResource("1")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_grass_a"]
+texture = ExtResource("1_grass_a")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="source2"]
-texture = ExtResource("2")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_grass_b"]
+texture = ExtResource("2_grass_b")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="source3"]
-texture = ExtResource("3")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dirt_a"]
+texture = ExtResource("3_dirt_a")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dirt_b"]
+texture = ExtResource("4_dirt_b")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dirt_c"]
+texture = ExtResource("5_dirt_c")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wall_a"]
+texture = ExtResource("6_wall_a")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wall_b"]
+texture = ExtResource("7_wall_b")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wall_c"]
+texture = ExtResource("8_wall_c")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wall_d"]
+texture = ExtResource("9_wall_d")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
 
 [resource]
-sources/0 = SubResource("source1")
-sources/1 = SubResource("source2")
-sources/2 = SubResource("source3")
 tile_size = Vector2i(64, 64)
+physics_layer_0/collision_layer = 1
+physics_layer_0/collision_mask = 1
+sources/0 = SubResource("TileSetAtlasSource_grass_a")
+sources/1 = SubResource("TileSetAtlasSource_grass_b")
+sources/2 = SubResource("TileSetAtlasSource_dirt_a")
+sources/3 = SubResource("TileSetAtlasSource_dirt_b")
+sources/4 = SubResource("TileSetAtlasSource_dirt_c")
+sources/5 = SubResource("TileSetAtlasSource_wall_a")
+sources/6 = SubResource("TileSetAtlasSource_wall_b")
+sources/7 = SubResource("TileSetAtlasSource_wall_c")
+sources/8 = SubResource("TileSetAtlasSource_wall_d")
