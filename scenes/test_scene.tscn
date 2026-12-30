@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://bcomplete01"]
+[gd_scene load_steps=15 format=3 uid="uid://bcomplete01"]
 
 [ext_resource type="Script" path="res://scripts/player_controller.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/boss_advanced.gd" id="2"]
@@ -7,12 +7,41 @@
 [ext_resource type="TileSet" path="res://assets/bioma_tileset.tres" id="5"]
 [ext_resource type="Script" path="res://scripts/hitbox.gd" id="6"]
 [ext_resource type="Script" path="res://scripts/hurtbox.gd" id="7"]
+[ext_resource type="Script" path="res://scripts/combat_ui.gd" id="8"]
 
 [sub_resource type="RectangleShape2D" id="player_hit_shape"]
 size = Vector2(28, 24)
 
 [sub_resource type="RectangleShape2D" id="boss_hurt_shape"]
 size = Vector2(48, 54)
+
+[sub_resource type="StyleBoxFlat" id="hud_bar_bg"]
+bg_color = Color(0.08, 0.08, 0.1, 0.92)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="player_hp_fill"]
+bg_color = Color(0.28, 0.78, 0.38, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="ash_fill"]
+bg_color = Color(0.72, 0.58, 0.32, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="boss_hp_fill"]
+bg_color = Color(0.82, 0.22, 0.18, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
 [node name="TestScene" type="Node2D"]
 
@@ -45,7 +74,7 @@ script = ExtResource("4")
 script = ExtResource("3")
 zoom = Vector2(1.4, 1.4)
 
-[node name="Boss" type="CharacterBody2D" parent="."]
+[node name="Boss" type="CharacterBody2D" parent="." groups=["boss"]]
 position = Vector2(700, 300)
 script = ExtResource("2")
 
@@ -62,3 +91,84 @@ script = ExtResource("7")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Boss/Hurtbox"]
 shape = SubResource("boss_hurt_shape")
+
+[node name="UI" type="CanvasLayer" parent="."]
+script = ExtResource("8")
+
+[node name="PlayerLabel" type="Label" parent="UI"]
+offset_left = 24.0
+offset_top = 18.0
+offset_right = 280.0
+offset_bottom = 42.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.95, 0.95, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.05, 1)
+theme_override_constants/outline_size = 4
+text = "Jugador  100 / 100"
+
+[node name="PlayerHP" type="ProgressBar" parent="UI"]
+offset_left = 24.0
+offset_top = 44.0
+offset_right = 280.0
+offset_bottom = 66.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("hud_bar_bg")
+theme_override_styles/fill = SubResource("player_hp_fill")
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="AshLabel" type="Label" parent="UI"]
+offset_left = 24.0
+offset_top = 74.0
+offset_right = 280.0
+offset_bottom = 98.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.9, 0.75, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.05, 1)
+theme_override_constants/outline_size = 4
+text = "Ceniza  0 / 100"
+
+[node name="AshBar" type="ProgressBar" parent="UI"]
+offset_left = 24.0
+offset_top = 100.0
+offset_right = 280.0
+offset_bottom = 118.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("hud_bar_bg")
+theme_override_styles/fill = SubResource("ash_fill")
+max_value = 100.0
+value = 0.0
+show_percentage = false
+
+[node name="BossLabel" type="Label" parent="UI"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -360.0
+offset_top = 18.0
+offset_right = -24.0
+offset_bottom = 42.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.82, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.05, 1)
+theme_override_constants/outline_size = 4
+text = "Boss  150 / 150"
+horizontal_alignment = 2
+
+[node name="BossHP" type="ProgressBar" parent="UI"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -360.0
+offset_top = 44.0
+offset_right = -24.0
+offset_bottom = 66.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_styles/background = SubResource("hud_bar_bg")
+theme_override_styles/fill = SubResource("boss_hp_fill")
+max_value = 150.0
+value = 150.0
+show_percentage = false
