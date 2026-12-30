@@ -1,13 +1,15 @@
-[gd_scene load_steps=17 format=3 uid="uid://bcomplete01"]
+[gd_scene load_steps=19 format=3 uid="uid://bcomplete01"]
 
 [ext_resource type="Script" path="res://scripts/player_controller.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/boss_advanced.gd" id="2"]
 [ext_resource type="Script" path="res://scripts/camera_follow.gd" id="3"]
 [ext_resource type="Script" path="res://scripts/ash_bar.gd" id="4"]
-[ext_resource type="TileSet" path="res://assets/bioma_tileset.tres" id="5"]
 [ext_resource type="Script" path="res://scripts/hitbox.gd" id="6"]
 [ext_resource type="Script" path="res://scripts/hurtbox.gd" id="7"]
 [ext_resource type="Script" path="res://scripts/combat_ui.gd" id="8"]
+[ext_resource type="Script" path="res://scripts/valle_zona.gd" id="9"]
+[ext_resource type="Texture2D" path="res://assets/valle/mapa_valle.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/valle/frente_sur.png" id="11"]
 
 [sub_resource type="RectangleShape2D" id="player_hit_shape"]
 size = Vector2(28, 24)
@@ -50,19 +52,32 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
 [node name="TestScene" type="Node2D"]
+script = ExtResource("9")
 
-[node name="TileMap" type="TileMap" parent="."]
-texture_filter = 1
-tile_set = ExtResource("5")
-format = 2
-layer_0/tile_data = PackedInt32Array(0, 5, 268435456, 1, 6, 0, 2, 7, 805306368, 3, 8, 1879048192, 4, 5, 1342177280, 5, 6, 1073741824, 6, 7, 536870912, 7, 8, 1342177280, 8, 5, 268435456, 9, 6, 1610612736, 10, 7, 1610612736, 11, 8, 0, 12, 5, 1610612736, 13, 6, 268435456, 14, 7, 1610612736, 15, 8, 1879048192, 16, 5, 0, 17, 6, 805306368, 65536, 8, 1073741824, 65537, 0, 536870912, 65538, 1, 1073741824, 65539, 1, 1342177280, 65540, 1, 1073741824, 65541, 1, 805306368, 65542, 1, 536870912, 65543, 1, 805306368, 65544, 0, 1879048192, 65545, 0, 0, 65546, 1, 1342177280, 65547, 0, 1342177280, 65548, 1, 805306368, 65549, 0, 1342177280, 65550, 0, 805306368, 65551, 1, 536870912, 65552, 0, 805306368, 65553, 7, 536870912, 131072, 7, 1610612736, 131073, 1, 1879048192, 131074, 1, 268435456, 131075, 2, 268435456, 131076, 3, 1342177280, 131077, 1, 1610612736, 131078, 0, 0, 131079, 1, 1610612736, 131080, 3, 536870912, 131081, 1, 1610612736, 131082, 2, 1610612736, 131083, 10, 1342177280, 131084, 0, 805306368, 131085, 4, 1342177280, 131086, 2, 1879048192, 131087, 1, 1073741824, 131088, 1, 1879048192, 131089, 8, 1342177280, 196608, 6, 805306368, 196609, 1, 1610612736, 196610, 0, 1342177280, 196611, 4, 1342177280, 196612, 0, 1610612736, 196613, 1, 1879048192, 196614, 9, 0, 196615, 0, 0, 196616, 1, 1879048192, 196617, 2, 805306368, 196618, 0, 0, 196619, 0, 1879048192, 196620, 0, 1342177280, 196621, 0, 1879048192, 196622, 3, 0, 196623, 0, 805306368, 196624, 1, 1610612736, 196625, 5, 1342177280, 262144, 5, 0, 262145, 4, 1879048192, 262146, 0, 0, 262147, 1, 268435456, 262148, 0, 805306368, 262149, 1, 536870912, 262150, 1, 1610612736, 262151, 0, 536870912, 262152, 1, 0, 262153, 1, 1610612736, 262154, 0, 1610612736, 262155, 3, 1610612736, 262156, 4, 1342177280, 262157, 0, 536870912, 262158, 1, 536870912, 262159, 1, 1610612736, 262160, 3, 1073741824, 262161, 6, 1342177280, 327680, 8, 1610612736, 327681, 0, 1610612736, 327682, 0, 1342177280, 327683, 0, 268435456, 327684, 0, 0, 327685, 1, 1073741824, 327686, 2, 268435456, 327687, 4, 805306368, 327688, 0, 1073741824, 327689, 1, 1879048192, 327690, 1, 536870912, 327691, 1, 805306368, 327692, 0, 1342177280, 327693, 9, 1610612736, 327694, 0, 1342177280, 327695, 1, 1879048192, 327696, 0, 1073741824, 327697, 7, 536870912, 393216, 7, 1610612736, 393217, 0, 1342177280, 393218, 4, 1073741824, 393219, 0, 536870912, 393220, 11, 1610612736, 393221, 0, 1073741824, 393222, 1, 1879048192, 393223, 2, 0, 393224, 0, 0, 393225, 12, 1879048192, 393226, 0, 268435456, 393227, 1, 1073741824, 393228, 0, 536870912, 393229, 1, 1342177280, 393230, 0, 536870912, 393231, 3, 1342177280, 393232, 0, 1610612736, 393233, 8, 1610612736, 458752, 6, 1073741824, 458753, 1, 536870912, 458754, 3, 1879048192, 458755, 1, 536870912, 458756, 0, 1879048192, 458757, 0, 805306368, 458758, 0, 1342177280, 458759, 0, 1610612736, 458760, 3, 805306368, 458761, 0, 536870912, 458762, 0, 1342177280, 458763, 1, 536870912, 458764, 11, 536870912, 458765, 0, 0, 458766, 0, 1342177280, 458767, 2, 268435456, 458768, 1, 1073741824, 458769, 5, 268435456, 524288, 5, 1879048192, 524289, 1, 1342177280, 524290, 1, 0, 524291, 12, 268435456, 524292, 1, 0, 524293, 3, 536870912, 524294, 1, 268435456, 524295, 10, 1879048192, 524296, 0, 1342177280, 524297, 4, 268435456, 524298, 0, 536870912, 524299, 1, 1610612736, 524300, 0, 1610612736, 524301, 2, 536870912, 524302, 1, 0, 524303, 1, 536870912, 524304, 2, 1342177280, 524305, 6, 536870912, 589824, 8, 268435456, 589825, 1, 1073741824, 589826, 1, 805306368, 589827, 1, 1610612736, 589828, 4, 805306368, 589829, 2, 268435456, 589830, 1, 1879048192, 589831, 0, 1879048192, 589832, 0, 0, 589833, 0, 1073741824, 589834, 3, 0, 589835, 1, 805306368, 589836, 0, 0, 589837, 1, 1879048192, 589838, 4, 805306368, 589839, 1, 1879048192, 589840, 1, 268435456, 589841, 7, 1879048192, 655360, 7, 805306368, 655361, 0, 1073741824, 655362, 3, 1342177280, 655363, 0, 1073741824, 655364, 0, 1879048192, 655365, 1, 268435456, 655366, 2, 268435456, 655367, 1, 0, 655368, 0, 1879048192, 655369, 0, 268435456, 655370, 0, 1073741824, 655371, 4, 1879048192, 655372, 0, 1342177280, 655373, 0, 0, 655374, 0, 536870912, 655375, 1, 268435456, 655376, 1, 536870912, 655377, 8, 1342177280, 720896, 6, 805306368, 720897, 5, 268435456, 720898, 8, 0, 720899, 7, 268435456, 720900, 6, 1879048192, 720901, 5, 1879048192, 720902, 8, 1610612736, 720903, 7, 268435456, 720904, 6, 0, 720905, 5, 1879048192, 720906, 8, 805306368, 720907, 7, 536870912, 720908, 6, 1610612736, 720909, 5, 536870912, 720910, 8, 805306368, 720911, 7, 805306368, 720912, 6, 805306368, 720913, 5, 1342177280)
+[node name="Suelo" type="Sprite2D" parent="."]
+texture_filter = 2
+centered = false
+scale = Vector2(2, 2)
+texture = ExtResource("10")
 
-[node name="Player" type="CharacterBody2D" parent="." groups=["player"]]
-position = Vector2(180, 220)
+[node name="Colisiones" type="Node2D" parent="."]
+
+[node name="Mundo" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Frente" type="Sprite2D" parent="Mundo"]
+texture_filter = 2
+position = Vector2(0, 1776)
+centered = false
+scale = Vector2(2, 2)
+texture = ExtResource("11")
+
+[node name="Player" type="CharacterBody2D" parent="Mundo" groups=["player"]]
+position = Vector2(720, 600)
 motion_mode = 1
 script = ExtResource("1")
 
-[node name="Visual" type="ColorRect" parent="Player"]
+[node name="Visual" type="ColorRect" parent="Mundo/Player"]
 offset_left = -14.0
 offset_top = -20.0
 offset_right = 14.0
@@ -70,28 +85,28 @@ offset_bottom = 16.0
 mouse_filter = 2
 color = Color(0.95, 0.75, 0.45, 1)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mundo/Player"]
 shape = SubResource("player_body_shape")
 
-[node name="Hitbox" type="Area2D" parent="Player"]
+[node name="Hitbox" type="Area2D" parent="Mundo/Player"]
 script = ExtResource("6")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Hitbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mundo/Player/Hitbox"]
 shape = SubResource("player_hit_shape")
 
-[node name="AshBar" type="Node" parent="Player"]
+[node name="AshBar" type="Node" parent="Mundo/Player"]
 script = ExtResource("4")
 
-[node name="Camera2D" type="Camera2D" parent="Player"]
+[node name="Camera2D" type="Camera2D" parent="Mundo/Player"]
 script = ExtResource("3")
 zoom = Vector2(1.4, 1.4)
 
-[node name="Boss" type="CharacterBody2D" parent="." groups=["boss"]]
-position = Vector2(700, 300)
+[node name="Boss" type="CharacterBody2D" parent="Mundo" groups=["boss"]]
+position = Vector2(2600, 956)
 motion_mode = 1
 script = ExtResource("2")
 
-[node name="Visual" type="ColorRect" parent="Boss"]
+[node name="Visual" type="ColorRect" parent="Mundo/Boss"]
 offset_left = -24.0
 offset_top = -30.0
 offset_right = 24.0
@@ -99,13 +114,13 @@ offset_bottom = 24.0
 mouse_filter = 2
 color = Color(0.8, 0.22, 0.16, 1)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Boss"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mundo/Boss"]
 shape = SubResource("boss_body_shape")
 
-[node name="Hurtbox" type="Area2D" parent="Boss"]
+[node name="Hurtbox" type="Area2D" parent="Mundo/Boss"]
 script = ExtResource("7")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Boss/Hurtbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mundo/Boss/Hurtbox"]
 shape = SubResource("boss_hurt_shape")
 
 [node name="UI" type="CanvasLayer" parent="."]
