@@ -11,15 +11,20 @@ signal died
 @export var attack_cooldown: float = 0.4
 @export var max_hp: float = 100.0
 
+const HIT_FLASH := Color(2.2, 2.2, 2.2, 1)
+const HIT_TINT := Color(1.8, 0.45, 0.45, 1)
+
 var hp: float = 100.0
 var can_attack: bool = true
 var is_dodging: bool = false
 var facing: Vector2 = Vector2.RIGHT
 var invincible: bool = false
+var _flash_id: int = 0
 
 @onready var sprite: AnimatedSprite2D = get_node_or_null("AnimatedSprite2D")
 @onready var hitbox: Area2D = get_node_or_null("Hitbox")
 @onready var ash: Node = get_node_or_null("AshBar")
+@onready var visual: CanvasItem = get_node_or_null("Visual")
 
 func _ready() -> void:
 	add_to_group("player")
@@ -115,9 +120,28 @@ func receive_hit(amount: float, from_pos: Vector2, knockback: float) -> void:
 	print("Player HP: ", int(hp))
 	var dir = (global_position - from_pos).normalized()
 	velocity = dir * knockback
-	modulate = Color(1.6, 0.5, 0.5)
-	await get_tree().create_timer(0.1).timeout
-	modulate = Color.WHITE
+	_flash_hit()
+	if has_node("/root/CombatFeel"):
+		CombatFeel.hit_stop()
 	if hp <= 0:
 		died.emit()
 		print("Jugador derrotado")
+
+func _flash_hit() -> void:
+	_flash_id += 1
+	var flash_id := _flash_id
+	modulate = HIT_FLASH
+	if visual:
+		visual.modulate = HIT_FLASH
+	await get_tree().create_timer(0.05, true, false, true).timeout
+	if flash_id != _flash_id or not is_instance_valid(self):
+		return
+	modulate = HIT_TINT
+	if visual:
+		visual.modulate = HIT_TINT
+	await get_tree().create_timer(0.1, true, false, true).timeout
+	if flash_id != _flash_id or not is_instance_valid(self):
+		return
+	modulate = Color.WHITE
+	if visual:
+		visual.modulate = Color.WHITE
