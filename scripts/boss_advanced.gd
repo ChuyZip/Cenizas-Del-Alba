@@ -58,7 +58,10 @@ func _physics_process(delta: float) -> void:
 			state = "recover"
 		"recover":
 			_face_player()
-			_apply_pose("idle")
+			if directional and directional.has_method("is_attack_playing") and directional.is_attack_playing():
+				_apply_pose("attack")
+			else:
+				_apply_pose("idle")
 			if attack_timer <= 0:
 				state = "chase"
 

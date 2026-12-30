@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://bcomplete01"]
+[gd_scene load_steps=16 format=3 uid="uid://bcomplete01"]
 
 [ext_resource type="Script" path="res://scripts/player_controller.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/boss_advanced.gd" id="2"]
@@ -10,8 +10,6 @@
 [ext_resource type="Script" path="res://scripts/combat_ui.gd" id="8"]
 [ext_resource type="Script" path="res://scripts/paperdoll.gd" id="9"]
 [ext_resource type="Script" path="res://scripts/directional_sprite.gd" id="10"]
-[ext_resource type="Texture2D" path="res://assets/pixellab/protagonist/Idle/rotations/south.png" id="11"]
-[ext_resource type="Texture2D" path="res://assets/pixellab/bosses/quetzalcoatl/Idle/rotations/west.png" id="12"]
 
 [sub_resource type="RectangleShape2D" id="player_hit_shape"]
 size = Vector2(28, 24)
@@ -61,21 +59,24 @@ script = ExtResource("1")
 script = ExtResource("9")
 texture_filter = 1
 
-[node name="Body" type="Sprite2D" parent="Player/Paperdoll"]
+[node name="Cape" type="AnimatedSprite2D" parent="Player/Paperdoll"]
 texture_filter = 1
-texture = ExtResource("11")
+z_index = -1
+visible = false
+
+[node name="Body" type="AnimatedSprite2D" parent="Player/Paperdoll"]
+texture_filter = 1
 
 [node name="Layers" type="Node2D" parent="Player/Paperdoll"]
 texture_filter = 1
 
-[node name="Armor" type="Sprite2D" parent="Player/Paperdoll/Layers"]
+[node name="Armor" type="AnimatedSprite2D" parent="Player/Paperdoll/Layers"]
 texture_filter = 1
+visible = false
 
-[node name="Helmet" type="Sprite2D" parent="Player/Paperdoll/Layers"]
+[node name="Weapon" type="AnimatedSprite2D" parent="Player/Paperdoll/Layers"]
 texture_filter = 1
-
-[node name="Weapon" type="Sprite2D" parent="Player/Paperdoll/Layers"]
-texture_filter = 1
+visible = false
 
 [node name="Hitbox" type="Area2D" parent="Player"]
 script = ExtResource("6")
@@ -98,11 +99,10 @@ display_name = "Quetzalcoatl Ancestral"
 [node name="DirectionalSprite" type="Node2D" parent="Boss"]
 script = ExtResource("10")
 texture_filter = 1
-rotations_dir = "res://assets/pixellab/bosses/quetzalcoatl/Idle/rotations"
+asset_root = "res://assets/pixellab/bosses/quetzalcoatl/Idle"
 
-[node name="Body" type="Sprite2D" parent="Boss/DirectionalSprite"]
+[node name="Body" type="AnimatedSprite2D" parent="Boss/DirectionalSprite"]
 texture_filter = 1
-texture = ExtResource("12")
 
 [node name="Hurtbox" type="Area2D" parent="Boss"]
 script = ExtResource("7")

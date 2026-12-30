@@ -1,10 +1,9 @@
-[gd_scene load_steps=6 format=3 uid="uid://banim01"]
+[gd_scene load_steps=5 format=3 uid="uid://banim01"]
 
 [ext_resource type="Script" path="res://scripts/player_controller.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/ash_bar.gd" id="2"]
 [ext_resource type="Script" path="res://scripts/hitbox.gd" id="3"]
 [ext_resource type="Script" path="res://scripts/paperdoll.gd" id="4"]
-[ext_resource type="Texture2D" path="res://assets/pixellab/protagonist/Idle/rotations/south.png" id="5"]
 
 [sub_resource type="RectangleShape2D" id="player_hit_shape"]
 size = Vector2(28, 24)
@@ -16,21 +15,24 @@ script = ExtResource("1")
 script = ExtResource("4")
 texture_filter = 1
 
-[node name="Body" type="Sprite2D" parent="Paperdoll"]
+[node name="Cape" type="AnimatedSprite2D" parent="Paperdoll"]
 texture_filter = 1
-texture = ExtResource("5")
+z_index = -1
+visible = false
+
+[node name="Body" type="AnimatedSprite2D" parent="Paperdoll"]
+texture_filter = 1
 
 [node name="Layers" type="Node2D" parent="Paperdoll"]
 texture_filter = 1
 
-[node name="Armor" type="Sprite2D" parent="Paperdoll/Layers"]
+[node name="Armor" type="AnimatedSprite2D" parent="Paperdoll/Layers"]
 texture_filter = 1
+visible = false
 
-[node name="Helmet" type="Sprite2D" parent="Paperdoll/Layers"]
+[node name="Weapon" type="AnimatedSprite2D" parent="Paperdoll/Layers"]
 texture_filter = 1
-
-[node name="Weapon" type="Sprite2D" parent="Paperdoll/Layers"]
-texture_filter = 1
+visible = false
 
 [node name="Hitbox" type="Area2D" parent="."]
 script = ExtResource("3")
