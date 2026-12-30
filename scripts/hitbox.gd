@@ -27,6 +27,14 @@ func activate() -> void:
 	_already_hit.clear()
 	monitoring = true
 	collision_layer = 2
+	# Si ya hay solape al activar, area_entered puede no dispararse.
+	await get_tree().physics_frame
+	if not is_active:
+		return
+	for area in get_overlapping_areas():
+		_on_area_entered(area)
+	for body in get_overlapping_bodies():
+		_on_body_entered(body)
 	await get_tree().create_timer(active_time).timeout
 	deactivate()
 
