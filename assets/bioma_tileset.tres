@@ -1,4 +1,4 @@
-[gd_resource type="TileSet" load_steps=19 format=3 uid="uid://btileset01"]
+[gd_resource type="TileSet" load_steps=23 format=3 uid="uid://btileset01"]
 
 [ext_resource type="Texture2D" path="res://assets/tiles/tile_033.png" id="1_grass_a"]
 [ext_resource type="Texture2D" path="res://assets/tiles/tile_034.png" id="2_grass_b"]
@@ -59,6 +59,26 @@ texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_root_floor_a"]
+texture = ExtResource("6_wall_a")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_root_floor_b"]
+texture = ExtResource("7_wall_b")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_root_floor_c"]
+texture = ExtResource("8_wall_c")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_root_floor_d"]
+texture = ExtResource("9_wall_d")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
 [resource]
 tile_size = Vector2i(64, 64)
 physics_layer_0/collision_layer = 1
@@ -72,3 +92,7 @@ sources/5 = SubResource("TileSetAtlasSource_wall_a")
 sources/6 = SubResource("TileSetAtlasSource_wall_b")
 sources/7 = SubResource("TileSetAtlasSource_wall_c")
 sources/8 = SubResource("TileSetAtlasSource_wall_d")
+sources/9 = SubResource("TileSetAtlasSource_root_floor_a")
+sources/10 = SubResource("TileSetAtlasSource_root_floor_b")
+sources/11 = SubResource("TileSetAtlasSource_root_floor_c")
+sources/12 = SubResource("TileSetAtlasSource_root_floor_d")
