@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://bcomplete01"]
+[gd_scene load_steps=18 format=3 uid="uid://bcomplete01"]
 
 [ext_resource type="Script" path="res://scripts/player_controller.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/boss_advanced.gd" id="2"]
@@ -9,7 +9,7 @@
 [ext_resource type="Script" path="res://scripts/hurtbox.gd" id="7"]
 [ext_resource type="Script" path="res://scripts/combat_ui.gd" id="8"]
 [ext_resource type="Texture2D" path="res://assets/placeholders/player.png" id="9"]
-[ext_resource type="Texture2D" path="res://assets/placeholders/boss.png" id="10"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/quetzalcoatl_frames.tres" id="10"]
 
 [sub_resource type="RectangleShape2D" id="player_hit_shape"]
 size = Vector2(28, 24)
@@ -72,33 +72,6 @@ animations = [{
 "speed": 12.0
 }]
 
-[sub_resource type="SpriteFrames" id="boss_frames"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("10")
-}],
-"loop": true,
-"name": &"idle",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("10")
-}],
-"loop": true,
-"name": &"walk",
-"speed": 8.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("10")
-}],
-"loop": false,
-"name": &"attack",
-"speed": 12.0
-}]
-
 [node name="TestScene" type="Node2D"]
 
 [node name="TileMap" type="TileMap" parent="."]
@@ -147,7 +120,8 @@ mouse_filter = 2
 color = Color(0.8, 0.22, 0.16, 1)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Boss"]
-sprite_frames = SubResource("boss_frames")
+scale = Vector2(0.24, 0.24)
+sprite_frames = ExtResource("10")
 autoplay = "idle"
 
 [node name="Hurtbox" type="Area2D" parent="Boss"]
