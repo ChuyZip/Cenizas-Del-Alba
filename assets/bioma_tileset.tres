@@ -1,28 +1,37 @@
-[gd_resource type="TileSet" format=3 uid="uid://btileset01"]
+[gd_resource type="TileSet" load_steps=9 format=3 uid="uid://btileset01"]
 
-[ext_resource type="Texture2D" path="res://assets/tiles/tile_000.png" id="1"]
-[ext_resource type="Texture2D" path="res://assets/tiles/tile_001.png" id="2"]
-[ext_resource type="Texture2D" path="res://assets/tiles/tile_002.png" id="3"]
-[ext_resource type="Texture2D" path="res://assets/tiles/tile_008.png" id="4"]
-[ext_resource type="Texture2D" path="res://assets/tiles/tile_009.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/tiles/tile_010.png" id="1_7cbtm"]
+[ext_resource type="Texture2D" path="res://assets/tiles/tile_009.png" id="2_w0fna"]
+[ext_resource type="Texture2D" path="res://assets/tiles/tile_014.png" id="3_eus31"]
+[ext_resource type="Texture2D" path="res://assets/tiles/tile_022.png" id="4_25hoh"]
 
-[sub_resource type="TileSetAtlasSource" id="source1"]
-texture = ExtResource("1")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_in78k"]
+texture = ExtResource("1_7cbtm")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="source2"]
-texture = ExtResource("2")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8ao4r"]
+texture = ExtResource("2_w0fna")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="source3"]
-texture = ExtResource("3")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2qx3q"]
+texture = ExtResource("3_eus31")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ytkpy"]
+texture = ExtResource("4_25hoh")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
 
 [resource]
-sources/0 = SubResource("source1")
-sources/1 = SubResource("source2")
-sources/2 = SubResource("source3")
 tile_size = Vector2i(64, 64)
+physics_layer_0/collision_layer = 1
+physics_layer_0/collision_mask = 1
+sources/0 = SubResource("TileSetAtlasSource_in78k")
+sources/1 = SubResource("TileSetAtlasSource_8ao4r")
+sources/2 = SubResource("TileSetAtlasSource_2qx3q")
+sources/3 = SubResource("TileSetAtlasSource_ytkpy")
